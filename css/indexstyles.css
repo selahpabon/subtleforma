@@ -1,0 +1,576 @@
+/* -----------------------------------
+   RESET + BASE
+----------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    background: linear-gradient(to bottom, #202334 70%, #626CA4 95%);
+
+    font-family: "halyard-display", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+header {
+    position: relative;
+}
+
+/* -----------------------------------
+   TITLE + MAIN LOGO
+----------------------------------- */
+.title-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.logo.one {
+    position: fixed;
+    top: 275px;
+    left: 47px;
+    width: 760px;
+    z-index: 900;
+}
+
+/* -----------------------------------
+   LOGO 2 + INTERACTIVE NAV WRAPPER
+----------------------------------- */
+.logo.two {
+    position: absolute;
+    bottom: -245px;
+    right: -140px;
+    width: 50px;
+    transition: transform 0.35s ease;
+    z-index: 999;
+}
+
+.logo-nav-wrapper {
+    position: absolute;
+    bottom: -195px;
+    right: -680px;
+}
+
+.logo-nav-wrapper:hover .logo.two {
+    transform: rotate(30deg);
+}
+
+/* -----------------------------------
+   EXPANDING NAV PANEL (FINAL WORKING VERSION)
+----------------------------------- */
+.hovernav {
+    position: absolute;
+    top: 180px;
+    left: -150px;
+
+    border: #E6D177 0.5px solid;
+    background: rgba(195, 191, 228, 0.2);
+    padding: 1rem 1.6rem;
+    border-radius: 16px;
+
+    width: 650px;
+    /* fixed panel width */
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(-50%) scale(0.92);
+    transform-origin: left center;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+/* show full nav */
+.logo-nav-wrapper:hover .hovernav {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(10%) translateX(35%) scale(1);
+}
+
+/* -----------------------------------
+   TOP-LEVEL NAV — EVEN SPACING + NO SHIFTING
+----------------------------------- */
+.hovernav>ul {
+    display: flex;
+    justify-content: space-between;
+    /* even spacing */
+    align-items: flex-start;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.hovernav>ul>li {
+    width: 100%;
+    /* equal-width cells */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* TOP-LEVEL NAV LINK (fixed so underline shows) */
+.hovernav>ul>li>a {
+    display: inline-block;
+
+    padding: 0.25rem 0;
+    /* consistent height without clipping underline */
+    margin: 0;
+
+    color: rgba(130, 174, 141, 0.75);
+    font-size: 1.05rem;
+    text-decoration: none;
+
+    position: relative;
+    overflow: visible;
+    /* allow underline to be visible */
+}
+
+.hovernav>ul>li>a:hover {
+    color: rgba(79, 117, 89, 0.9);
+}
+
+/* -----------------------------------
+   DROPDOWNS — EXPAND DOWNWARD IN-PANEL
+----------------------------------- */
+.dropdown,
+.subdropdown {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    position: relative;
+
+    gap: 0.3rem;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    margin: 0;
+    padding: 0.3rem 0 0 0;
+    /* small top spacing under parent */
+}
+
+/* dropdown links */
+.dropdown a,
+.subdropdown a {
+    font-size: 0.85rem;
+    color: rgba(130, 174, 141, 0.75);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.subdropdown a {
+    font-size: 0.75rem;
+}
+
+/* show dropdowns */
+.hasdropdown:hover>.dropdown {
+    max-height: 500px;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hassubdrop:hover>.subdropdown {
+    max-height: 500px;
+    opacity: 1;
+    pointer-events: auto;
+    padding-left: 1rem;
+    /* indent sub-items */
+}
+
+/* remove bullets everywhere */
+.hovernav ul,
+.hovernav li {
+    list-style: none !important;
+}
+
+/* CUSTOM SPACING PER NAV ITEM */
+.hovernav>ul>li {
+    width: auto;
+    /* allow flexible spacing */
+    margin: 0 1.5rem;
+    /* base spacing */
+}
+
+/* Fine-tuning for specific items */
+.hovernav li.nav-home {
+    margin-left: 3rem;
+}
+
+.hovernav li.nav-about {
+    margin-left: -2rem;
+}
+
+.hovernav li.nav-masthead {
+    margin-left: -2rem;
+}
+
+.hovernav li.nav-read {
+    margin-left: -4rem;
+}
+
+.hovernav li.nav-submit {
+    margin-left: -4rem;
+}
+
+.hovernav li.nav-shop {
+    margin-left: -4.5rem;
+}
+
+.hovernav li.nav-contact {
+    margin-left: -5rem;
+    margin-right: 0.5rem;
+}
+
+/* ALIGN DROPDOWN TO RIGHT EDGE OF PARENT WORD */
+.hovernav .dropdown,
+.hovernav .subdropdown {
+    left: auto !important;
+    right: 45px !important;
+    transform: none !important;
+    text-align: right;
+    /* optional, for cleaner look */
+}
+
+/* Make subdropdown also align right under its parent */
+.hovernav .subdropdown {
+    right: 0 !important;
+    left: auto !important;
+    margin-left: 0 !important;
+}
+
+.nav-shop>.dropdown li {
+    padding-left: 60px;
+}
+
+.nav-shop>.dropdown li a {
+    padding-left: 0;
+    /* ensure anchor fits text width */
+    display: inline-block;
+    /* required so underline matches text width */
+}
+
+/* -----------------------------------
+   UNIVERSAL GOLD UNDERLINE
+----------------------------------- */
+.hovernav a {
+    position: relative;
+    overflow: hidden;
+    transition: color 0.25s ease;
+}
+
+.hovernav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.5px;
+
+    width: 100%;
+    height: 1px;
+
+    background: #E6D177;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+}
+
+.hovernav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* -----------------------------------
+   TOP-LEVEL HOVER COLOR
+----------------------------------- */
+.hovernav>ul>li>a:hover {
+    color: rgba(79, 117, 89, 1) !important;
+    transition: color 0.25s ease;
+}
+
+/* -----------------------------------
+   DROPDOWN FADE-IN
+----------------------------------- */
+.dropdown,
+.subdropdown {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        max-height 0.45s ease;
+}
+
+.hasdropdown:hover>.dropdown,
+.hassubdrop:hover>.subdropdown {
+    opacity: 1 !important;
+    transform: translateY(0);
+}
+
+/* -----------------------------------
+   DROPDOWN LINK HOVER
+----------------------------------- */
+.dropdown a:hover,
+.subdropdown a:hover {
+    color: rgba(79, 117, 89, 1);
+    transition: color 0.25s ease;
+}
+
+/* -----------------------------------
+   REGULAR STATIC NAV (unchanged)
+----------------------------------- */
+.regnav ul {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.5rem;
+    padding-left: 0;
+    margin-top: 34rem;
+    margin-left: 3rem;
+}
+
+.regnav li {
+    list-style: none;
+}
+
+.regnav a {
+    line-height: 1;
+    font-size: 1rem;
+}
+
+.regnav .navitem {
+    margin: 0 !important;
+}
+
+.regnav .navitem a {
+    display: inline-block;
+    padding: 6px 18px;
+    border: #E6D177 solid 0.5px;
+    border-radius: 10px;
+    background: rgba(195, 191, 228, 0.2);
+    text-decoration: none;
+    color: rgba(130, 174, 141, 0.6);
+
+    font-weight: 300;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+
+    animation: floatUpDown 4s ease-in-out infinite;
+}
+
+.regnav .navitem a:hover {
+    background: rgba(195, 191, 228, 0.4);
+    color: rgb(47, 70, 53);
+}
+
+/* -----------------------------------
+   RANDOM WORD GENERATOR + STAR
+----------------------------------- */
+#randomwordgenerator {
+    text-align: left;
+    margin-left: 430px;
+    margin-top: 2rem;
+}
+
+.star-wrapper {
+    display: inline-block;
+    opacity: 0;
+    animation: starFadeIn 3s ease forwards;
+}
+
+.staricon {
+    width: 10px;
+    margin-right: 3px;
+    animation: starRotate 12s linear infinite;
+}
+
+@keyframes starRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes starFadeIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#randomword {
+    font-size: 1.1rem;
+    color: #FAEFDE;
+    letter-spacing: 3px;
+    font-family: "halyard-display", sans-serif;
+    font-weight: 100;
+    display: inline-block;
+    text-align: left;
+}
+
+.wordlink {
+    color: #e5e7f2;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.wordlink:hover {
+    opacity: 0.7;
+}
+
+/* -----------------------------------
+   FOOTER
+----------------------------------- */
+footer {
+    position: absolute;
+    bottom: 1rem;
+    width: 98%;
+    text-align: right;
+    padding-left: 3rem;
+
+    font-size: 60px;
+    font-family: "halyard-display", sans-serif;
+    font-weight: 100;
+    font-style: italic;
+}
+
+footer a {
+    color: #FAEFDE;
+    opacity: 0.5;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+footer a:hover {
+    opacity: 1;
+}
+
+/* -----------------------------------
+   FLOATING ANIMATION FOR REGNAV
+----------------------------------- */
+@keyframes floatUpDown {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.regnav .navitem:nth-child(1) a {
+    animation-delay: 0s;
+}
+
+.regnav .navitem:nth-child(2) a {
+    animation-delay: 0.4s;
+}
+
+.regnav .navitem:nth-child(3) a {
+    animation-delay: 0.8s;
+}
+
+.regnav .navitem:nth-child(4) a {
+    animation-delay: 1.2s;
+}
+
+.regnav .navitem:nth-child(5) a {
+    animation-delay: 1.6s;
+}
+
+/* -----------------------------------
+   SOFT FALLING “S” RAIN
+----------------------------------- */
+.s-rain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.s-rain span {
+    position: absolute;
+    top: -50px;
+    color: rgba(250, 239, 222, 0.15);
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: driftDown linear infinite;
+    font-family: "halyard-display", sans-serif;
+    font-weight: 100;
+}
+
+@keyframes driftDown {
+    0% {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.3;
+    }
+
+    100% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* -----------------------------------
+   CHAOTIC FALLING S COLUMNS
+----------------------------------- */
+.s-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.s-col {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: "halyard-display", sans-serif;
+    font-weight: 100;
+    font-size: 18px;
+    line-height: 20px;
+    color: #626CA4;
+    opacity: 0.4;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-40vh);
+    }
+
+    100% {
+        transform: translateY(120vh);
+    }
+}
